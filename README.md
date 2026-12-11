@@ -89,14 +89,14 @@ cd ../bay-area-kids-events && uv run pytest -q # 49 passed
 ```
 **90 passing tests** in total.
 
-## Live on Nasiko
+## Deployed on Nasiko (A2A)
 
-| App | Version | Agent ID | Endpoint |
-|-----|---------|----------|----------|
-| `kid-scheduler-ui` | v0.2.0 | `39af2a5c-beef-4194-a486-4deca19ac14b` | https://free.app.nasiko.com/api/agents/39af2a5c-beef-4194-a486-4deca19ac14b/ |
-| `bay-area-kids-events` | v0.2.3 | `0d29809f-bc5b-4bd2-ae4d-bca44ea96c44` | https://free.app.nasiko.com/api/agents/0d29809f-bc5b-4bd2-ae4d-bca44ea96c44/ |
+| App | Version | Agent ID | A2A Endpoint (authenticated) |
+|-----|---------|----------|------------------------------|
+| `kid-scheduler-ui` | v0.2.0 | `39af2a5c-beef-4194-a486-4deca19ac14b` | `https://free.app.nasiko.com/api/agents/39af2a5c-beef-4194-a486-4deca19ac14b/` |
+| `bay-area-kids-events` | v0.2.3 | `0d29809f-bc5b-4bd2-ae4d-bca44ea96c44` | `https://free.app.nasiko.com/api/agents/0d29809f-bc5b-4bd2-ae4d-bca44ea96c44/` |
 
-Both run in Diagrid Durable Mode. Nasiko agent endpoints require a Nasiko user auth token.
+Both agents are deployed on [Nasiko](https://free.app.nasiko.com) in Diagrid Durable Mode. Their `/api/agents/...` URLs are authenticated **A2A JSON-RPC endpoints** (invoked via `nasiko chat` or the Nasiko console, not opened directly in a browser). To try the interactive Web UIs directly, run the local quickstart above (`http://localhost:8001` and `http://localhost:8002`).
 
 ## Built with
 
