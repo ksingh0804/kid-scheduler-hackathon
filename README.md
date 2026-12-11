@@ -29,7 +29,7 @@ flowchart LR
         a1["1. Schedule and Disruption Analyst"]
         a2["2. Caregiver and Policy Specialist"]
         a3["3. Family Logistics Coordinator"]
-        graph[("Neo4j Relate GraphRAG<br/>data/family.rl")]
+        relate_db[("Neo4j Relate GraphRAG<br/>data/family.rl")]
     end
 
     parent --> ui2
@@ -40,8 +40,8 @@ flowchart LR
     appr -->|"Approve as Mom/Dad or Decline"| parent
     ui1 --> crewflow
     crewflow --> a1 --> a2 --> a3
-    a1 -. "graph tools" .-> graph
-    a2 -. "graph tools" .-> graph
+    a1 -. "graph tools" .-> relate_db
+    a2 -. "graph tools" .-> relate_db
     a3 -->|"Final Crew Decision"| parent
 ```
 
