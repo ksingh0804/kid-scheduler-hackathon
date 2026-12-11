@@ -15,34 +15,34 @@ Fictional domain: the **Chen-Okoro** household — Maya (9), Leo (7), Sam (12), 
 
 ```mermaid
 flowchart LR
-    parent([Parent / Judge<br/>Web UI · Nasiko chat · A2A])
+    parent(["Parent or Judge<br/>Web UI / Nasiko Chat / A2A"])
 
-    subgraph bake [bay-area-kids-events/ · localhost:8002]
-        ui2[Web UI /]
-        scout[CrewAI Event Scout<br/>search_bay_area_kids_events<br/>check_event_with_kid_scheduler<br/>request_parent_approval]
-        appr[Diagrid event_approval_workflow<br/>wait_for_external_event&#40;'parent_approval'&#41;]
+    subgraph bake ["bay-area-kids-events (port 8002)"]
+        ui2["Web UI"]
+        scout["CrewAI Event Scout<br/>search_bay_area_kids_events<br/>check_event_with_kid_scheduler<br/>request_parent_approval"]
+        appr["Diagrid event_approval_workflow<br/>waits for parent_approval event"]
     end
 
-    subgraph ks [kid-scheduler/ · localhost:8001]
-        ui1[Web UI /]
-        crewflow[Diagrid kid_scheduler_crew_workflow<br/>checkpointed steps · #crash recovery]
-        a1[1 · Schedule &amp; Disruption Analyst]
-        a2[2 · Caregiver &amp; Policy Specialist]
-        a3[3 · Family Logistics Coordinator]
-        graph[(Neo4j Relate GraphRAG<br/>data/family.rl)]
+    subgraph ks ["kid-scheduler (port 8001)"]
+        ui1["Web UI"]
+        crewflow["Diagrid kid_scheduler_crew_workflow<br/>checkpointed steps + crash recovery"]
+        a1["1. Schedule and Disruption Analyst"]
+        a2["2. Caregiver and Policy Specialist"]
+        a3["3. Family Logistics Coordinator"]
+        graph[("Neo4j Relate GraphRAG<br/>data/family.rl")]
     end
 
     parent --> ui2
     parent --> ui1
     ui2 --> scout
-    scout -- "A2A JSON-RPC message/send<br/>conflict + caregiver check" --> crewflow
+    scout -->|"A2A JSON-RPC conflict check"| crewflow
     scout --> appr
-    appr -- "Approve as Mom / Dad · Decline" --> parent
+    appr -->|"Approve as Mom/Dad or Decline"| parent
     ui1 --> crewflow
     crewflow --> a1 --> a2 --> a3
-    a1 -. graph tools .-> graph
-    a2 -. graph tools .-> graph
-    a3 -- "Final Crew Decision" --> parent
+    a1 -. "graph tools" .-> graph
+    a2 -. "graph tools" .-> graph
+    a3 -->|"Final Crew Decision"| parent
 ```
 
 **Kid Scheduler (`localhost:8001`)**
