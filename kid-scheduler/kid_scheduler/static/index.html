@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kid Scheduler</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="atmosphere" aria-hidden="true"></div>
+  <header class="top">
+    <div class="brand-block">
+      <p class="eyebrow">3-agent CrewAI · GraphRAG · Diagrid · Nasiko</p>
+      <h1 class="brand">Kid Scheduler</h1>
+      <p class="tagline">Family logistics that survive traffic, rainouts, and mid-demo crashes.</p>
+    </div>
+    <div class="mode-wrap">
+      <span id="mode-badge" class="mode-badge">Checking…</span>
+      <p id="mode-detail" class="mode-detail"></p>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel chat-panel" aria-labelledby="demo-heading">
+      <div class="panel-head">
+        <h2 id="demo-heading">Demo runner</h2>
+        <p>Click a scenario or ask anything about the Chen-Okoro week.</p>
+      </div>
+      <div class="crew-pipeline" id="crew-pipeline" aria-label="CrewAI crew pipeline"></div>
+      <div id="scenarios" class="scenarios" role="list"></div>
+      <div id="transcript" class="transcript" aria-live="polite"></div>
+      <form id="chat-form" class="chat-form">
+        <label class="sr-only" for="prompt">Ask Kid Scheduler</label>
+        <input id="prompt" name="prompt" autocomplete="off" placeholder="e.g. Mom is stuck in traffic until 5:30 on Tuesday…" />
+        <button type="submit" id="send-btn">Ask</button>
+      </form>
+    </section>
+
+    <aside class="panel inspector" aria-labelledby="inspector-heading">
+      <div class="panel-head">
+        <h2 id="inspector-heading">Live graph &amp; schedule</h2>
+        <p>Read-only <code>data/family.rl</code> · crew steps &amp; tool traces land here.</p>
+      </div>
+      <div class="stats" id="graph-stats"></div>
+      <div class="schedule-wrap">
+        <h3>Weekly schedule</h3>
+        <div id="schedule" class="schedule"></div>
+      </div>
+      <div class="trace-wrap">
+        <h3>Tool / crew trace</h3>
+        <pre id="trace" class="trace">Run a scenario to see the 3-agent crew discussion.</pre>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="foot">
+    <span>A2A on <code>POST /</code> · health <code>/healthz</code> · card <code>/.well-known/agent-card.json</code></span>
+  </footer>
+  <script src="/static/app.js"></script>
+</body>
+</html>

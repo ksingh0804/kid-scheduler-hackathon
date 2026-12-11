@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+ENV/
+env/
+*.egg-info/
+.eggs/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.tox/
+.cache/
+
+# Local secrets & runtime data
+.env
+.env.*
+!.env.example
+data/approvals.json
+data/*.db
+data/traces/
+*.log
+
+# Nasiko / editor
+.nasiko/
+.idea/
+.vscode/
+*.swp
+.DS_Store
+
+# UV / tooling
+.uv/
+uv-cache/

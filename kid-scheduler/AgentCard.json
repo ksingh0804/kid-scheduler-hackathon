@@ -1,0 +1,66 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "kid-scheduler",
+  "description": "3-agent CrewAI crew (Schedule Analyst → Caregiver & Policy Specialist → Logistics Coordinator) for Chen-Okoro family logistics. Durable Diagrid workflows, Neo4j Relate GraphRAG over data/family.rl, Nasiko A2A with #crash recovery.",
+  "url": "http://localhost:8000/",
+  "preferredTransport": "JSONRPC",
+  "provider": {
+    "organization": "Kid Scheduler Hackathon",
+    "url": "https://github.com/"
+  },
+  "version": "0.2.0",
+  "capabilities": {
+    "streaming": true,
+    "pushNotifications": false,
+    "stateTransitionHistory": false,
+    "extensions": [
+      {
+        "uri": "urn:nasiko:a2a:resumable-tasks:v1",
+        "description": "Finishes a task interrupted by a restart when asked with GetTask",
+        "required": false
+      }
+    ]
+  },
+  "securitySchemes": {},
+  "security": [],
+  "defaultInputModes": ["text/plain"],
+  "defaultOutputModes": ["text/plain"],
+  "skills": [
+    {
+      "id": "schedule-lookup",
+      "name": "Schedule & disruption analysis",
+      "description": "Crew agent 1 inspects weekly activities, resolves Mom/Dad/Nana aliases, and traces disruption blast radius.",
+      "tags": ["schedule", "kids", "crewai", "graphrag"],
+      "examples": [
+        "What's Maya's schedule this week?",
+        "Mom is stuck in traffic until 5:30 PM on Tuesday—which pickups are affected?"
+      ],
+      "inputModes": ["text/plain"],
+      "outputModes": ["text/plain"]
+    },
+    {
+      "id": "backup-pickup",
+      "name": "Caregiver & policy specialist",
+      "description": "Crew agent 2 finds authorized backups and school/venue policies including Riverside late pickup.",
+      "tags": ["caregivers", "authorization", "policies", "crewai"],
+      "examples": [
+        "Who is authorized to cover when Mom is late for school pickup?",
+        "What's the school's late-pickup policy?"
+      ],
+      "inputModes": ["text/plain"],
+      "outputModes": ["text/plain"]
+    },
+    {
+      "id": "disruption-blast-radius",
+      "name": "Final crew logistics decision",
+      "description": "Crew agent 3 synthesizes both specialists into a step-by-step action plan. Durable on Diagrid with #crash recovery.",
+      "tags": ["crewai", "diagrid", "blast-radius", "policies"],
+      "examples": [
+        "If Oakfield rainouts, what is affected and what did we do last time?",
+        "#crash Mom is stuck in traffic Tuesday — blast radius, backups, school late-pickup?"
+      ],
+      "inputModes": ["text/plain"],
+      "outputModes": ["text/plain"]
+    }
+  ]
+}

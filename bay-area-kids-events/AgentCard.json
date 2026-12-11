@@ -1,0 +1,38 @@
+{
+  "name": "bay_area_kids_events",
+  "description": "CrewAI Bay Area Kids Event Scout that discovers ages 2–8 Bay Area / East Bay events, hands off to Kid Scheduler over A2A for schedule & caregiver checks, and runs a Diagrid durable parent-approval workflow (wait_for_external_event parent_approval). Supports nasiko chat via SendStreamingMessage.",
+  "version": "0.2.0",
+  "protocolVersion": "0.3.0",
+  "url": "/",
+  "provider": {
+    "organization": "Bay Area Family Hackathon",
+    "url": "https://example.com/bay-area-kids-events"
+  },
+  "capabilities": {
+    "streaming": true,
+    "pushNotifications": false,
+    "stateTransitionHistory": false
+  },
+  "defaultInputModes": ["text/plain", "application/json"],
+  "defaultOutputModes": ["text/plain", "application/json"],
+  "skills": [
+    {
+      "id": "find_kids_events",
+      "name": "Find Bay Area Kids Events",
+      "description": "CrewAI tool search_bay_area_kids_events — filter family-friendly Bay Area events for ages 2–8 by region, day, and drive time from Brentwood.",
+      "tags": ["events", "kids", "bay-area", "family", "crewai"]
+    },
+    {
+      "id": "a2a_schedule_check",
+      "name": "Kid Scheduler A2A Handoff",
+      "description": "CrewAI tool check_event_with_kid_scheduler — ask Kid Scheduler over A2A JSON-RPC whether Maya, Leo, and Sam have conflicts and who can drive.",
+      "tags": ["a2a", "schedule", "caregiver", "crewai"]
+    },
+    {
+      "id": "parent_approval",
+      "name": "Durable Parent Approval",
+      "description": "CrewAI tool request_parent_approval — start Diagrid durable event_approval_workflow that pauses on wait_for_external_event(parent_approval) until Mom or Dad decides.",
+      "tags": ["diagrid", "workflow", "hitl", "approval", "crewai"]
+    }
+  ]
+}

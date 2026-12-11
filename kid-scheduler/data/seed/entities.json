@@ -1,0 +1,386 @@
+{
+  "_comment": "Kid Scheduler — fictional Chen-Okoro family logistics. Swap this file (and data/docs/) then run `uv run graph-build`.",
+  "children": [
+    {
+      "id": "child-maya",
+      "name": "Maya Chen-Okoro",
+      "age": 9,
+      "grade": "4th",
+      "school": "venue-riverside",
+      "notes": "Needs epi-pen in soccer bag; prefers Nana Ruth for school pickup on Thursdays."
+    },
+    {
+      "id": "child-leo",
+      "name": "Leo Chen-Okoro",
+      "age": 7,
+      "grade": "2nd",
+      "school": "venue-riverside",
+      "notes": "Swim gear must include goggles; cannot be released to unauthorized adults."
+    },
+    {
+      "id": "child-sam",
+      "name": "Sam Chen-Okoro",
+      "age": 12,
+      "grade": "7th",
+      "school": "venue-riverside",
+      "notes": "Self-checkout from robotics with text confirmation to Dad (Jordan); tutoring is virtual optional."
+    }
+  ],
+  "caregivers": [
+    {
+      "id": "cg-jordan",
+      "name": "Jordan Chen",
+      "role": "parent",
+      "familyRole": "Dad",
+      "aliases": ["Dad", "Father", "Jordan"],
+      "phone": "555-0101",
+      "drives": true,
+      "availability": ["Mon-AM", "Tue-AM", "Wed-AM", "Thu-PM", "Fri-AM", "Sat-AM"],
+      "notes": "Dad. Primary weekday morning drop-offs; works hybrid downtown. Saturday soccer clinic backup."
+    },
+    {
+      "id": "cg-priya",
+      "name": "Priya Okoro",
+      "role": "parent",
+      "familyRole": "Mom",
+      "aliases": ["Mom", "Mother", "Priya"],
+      "phone": "555-0102",
+      "drives": true,
+      "availability": ["Mon-PM", "Tue-PM", "Wed-PM", "Thu-AM", "Fri-PM", "Sun-AM"],
+      "notes": "Mom. Primary weekday afternoon school pickup and evening logistics (including Tuesday until dinner). Clinic shifts can run late."
+    },
+    {
+      "id": "cg-ruth",
+      "name": "Nana Ruth Chen",
+      "role": "grandparent",
+      "familyRole": "Grandma",
+      "aliases": ["Grandma", "Nana", "Nana Ruth", "Ruth"],
+      "phone": "555-0103",
+      "drives": true,
+      "availability": ["Mon-PM", "Wed-PM", "Thu-PM", "Fri-PM"],
+      "notes": "Grandma / Nana. Lives 8 minutes from Riverside Elementary; loves Thursday piano runs."
+    },
+    {
+      "id": "cg-wei",
+      "name": "Grandpa Wei Okoro",
+      "role": "grandparent",
+      "familyRole": "Grandpa",
+      "aliases": ["Grandpa", "Wei"],
+      "phone": "555-0104",
+      "drives": false,
+      "availability": ["Tue-AM", "Thu-AM", "Sat-AM"],
+      "notes": "Grandpa. Can supervise at home or walk to school; no highway driving."
+    },
+    {
+      "id": "cg-elena",
+      "name": "Elena Torres",
+      "role": "carpool-parent",
+      "familyRole": "Carpool parent",
+      "aliases": ["Elena", "Carpool Mom"],
+      "phone": "555-0105",
+      "drives": true,
+      "availability": ["Tue-PM", "Thu-PM", "Sat-AM"],
+      "notes": "Soccer carpool partner; kid Mateo plays on Maya's team. Tuesday practice driver."
+    },
+    {
+      "id": "cg-casey",
+      "name": "Casey Brooks",
+      "role": "babysitter",
+      "familyRole": "Babysitter",
+      "aliases": ["Casey", "Sitter", "Babysitter"],
+      "phone": "555-0106",
+      "drives": true,
+      "availability": ["Mon-PM", "Wed-PM", "Fri-PM", "Sat-PM"],
+      "notes": "Certified sitter; authorized for all three kids after 3pm weekdays."
+    }
+  ],
+  "venues": [
+    {
+      "id": "venue-riverside",
+      "name": "Riverside Elementary & Middle",
+      "kind": "school",
+      "address": "120 River Road",
+      "pickupWindow": "15:05-15:25",
+      "notes": "Authorized-pickup list enforced at the front office."
+    },
+    {
+      "id": "venue-oakfield",
+      "name": "Oakfield Soccer Complex",
+      "kind": "sports",
+      "address": "88 Oakfield Lane",
+      "pickupWindow": "end of practice + 10 min",
+      "notes": "Rainout board at Gate B; carpool lane closes at dusk."
+    },
+    {
+      "id": "venue-harmony",
+      "name": "Harmony Music Studio",
+      "kind": "studio",
+      "address": "14 Cedar Court",
+      "pickupWindow": "lesson end + 5 min",
+      "notes": "Late-pickup fee after 5 minutes; lobby waiting only."
+    },
+    {
+      "id": "venue-wave",
+      "name": "Wave Pool & Aquatic Center",
+      "kind": "pool",
+      "address": "501 Harbor Blvd",
+      "pickupWindow": "class end + 15 min",
+      "notes": "Locker keys required; wet gear bag policy."
+    },
+    {
+      "id": "venue-maker",
+      "name": "Maker Lab Robotics",
+      "kind": "lab",
+      "address": "9 Innovation Way",
+      "pickupWindow": "session end + 10 min",
+      "notes": "Parents text from parking lot; no walk-ins during builds."
+    },
+    {
+      "id": "venue-home",
+      "name": "Chen-Okoro Home",
+      "kind": "home",
+      "address": "42 Willow Street",
+      "pickupWindow": "n/a",
+      "notes": "Virtual tutoring and homework base."
+    }
+  ],
+  "activities": [
+    {
+      "id": "act-maya-soccer",
+      "name": "Maya U10 Soccer Practice",
+      "kind": "soccer",
+      "child": "child-maya",
+      "venue": "venue-oakfield",
+      "day": "Tue",
+      "start": "16:30",
+      "end": "17:45",
+      "primaryDriver": "cg-elena",
+      "backupDrivers": ["cg-jordan", "cg-priya"],
+      "gear": ["cleats", "shin guards", "water bottle", "epi-pen"]
+    },
+    {
+      "id": "act-maya-piano",
+      "name": "Maya Piano Lesson",
+      "kind": "piano",
+      "child": "child-maya",
+      "venue": "venue-harmony",
+      "day": "Thu",
+      "start": "16:00",
+      "end": "16:45",
+      "primaryDriver": "cg-ruth",
+      "backupDrivers": ["cg-casey", "cg-priya"],
+      "gear": ["lesson book", "metronome app"]
+    },
+    {
+      "id": "act-leo-swim",
+      "name": "Leo Swim Lessons",
+      "kind": "swim",
+      "child": "child-leo",
+      "venue": "venue-wave",
+      "day": "Wed",
+      "start": "16:15",
+      "end": "17:00",
+      "primaryDriver": "cg-priya",
+      "backupDrivers": ["cg-jordan", "cg-casey"],
+      "gear": ["swimsuit", "goggles", "towel", "swim cap"]
+    },
+    {
+      "id": "act-leo-soccer",
+      "name": "Leo U8 Soccer Clinic",
+      "kind": "soccer",
+      "child": "child-leo",
+      "venue": "venue-oakfield",
+      "day": "Sat",
+      "start": "09:00",
+      "end": "10:15",
+      "primaryDriver": "cg-jordan",
+      "backupDrivers": ["cg-elena", "cg-ruth"],
+      "gear": ["cleats", "shin guards", "water bottle"]
+    },
+    {
+      "id": "act-sam-robotics",
+      "name": "Sam Robotics Club",
+      "kind": "robotics",
+      "child": "child-sam",
+      "venue": "venue-maker",
+      "day": "Fri",
+      "start": "15:45",
+      "end": "17:30",
+      "primaryDriver": "cg-jordan",
+      "backupDrivers": ["cg-casey", "cg-priya"],
+      "gear": ["laptop", "USB cable", "snack"]
+    },
+    {
+      "id": "act-sam-tutoring",
+      "name": "Sam Math Tutoring",
+      "kind": "tutoring",
+      "child": "child-sam",
+      "venue": "venue-home",
+      "day": "Mon",
+      "start": "17:00",
+      "end": "18:00",
+      "primaryDriver": "cg-priya",
+      "backupDrivers": ["cg-wei"],
+      "gear": ["workbook", "calculator"]
+    },
+    {
+      "id": "act-maya-school",
+      "name": "Maya School Day",
+      "kind": "school",
+      "child": "child-maya",
+      "venue": "venue-riverside",
+      "day": "Mon-Fri",
+      "start": "08:15",
+      "end": "15:10",
+      "primaryDriver": "cg-priya",
+      "backupDrivers": ["cg-jordan", "cg-ruth"],
+      "gear": ["backpack", "lunch"]
+    },
+    {
+      "id": "act-leo-school",
+      "name": "Leo School Day",
+      "kind": "school",
+      "child": "child-leo",
+      "venue": "venue-riverside",
+      "day": "Mon-Fri",
+      "start": "08:15",
+      "end": "15:10",
+      "primaryDriver": "cg-priya",
+      "backupDrivers": ["cg-jordan", "cg-ruth"],
+      "gear": ["backpack", "lunch"]
+    },
+    {
+      "id": "act-sam-school",
+      "name": "Sam School Day",
+      "kind": "school",
+      "child": "child-sam",
+      "venue": "venue-riverside",
+      "day": "Mon-Fri",
+      "start": "08:00",
+      "end": "15:05",
+      "primaryDriver": "cg-priya",
+      "backupDrivers": ["cg-jordan", "cg-casey"],
+      "gear": ["backpack", "chromebook"]
+    }
+  ],
+  "authorizations": [
+    { "caregiver": "cg-jordan", "child": "child-maya", "canPickup": true, "canDrive": true },
+    { "caregiver": "cg-jordan", "child": "child-leo", "canPickup": true, "canDrive": true },
+    { "caregiver": "cg-jordan", "child": "child-sam", "canPickup": true, "canDrive": true },
+    { "caregiver": "cg-priya", "child": "child-maya", "canPickup": true, "canDrive": true },
+    { "caregiver": "cg-priya", "child": "child-leo", "canPickup": true, "canDrive": true },
+    { "caregiver": "cg-priya", "child": "child-sam", "canPickup": true, "canDrive": true },
+    { "caregiver": "cg-ruth", "child": "child-maya", "canPickup": true, "canDrive": true },
+    { "caregiver": "cg-ruth", "child": "child-leo", "canPickup": true, "canDrive": true },
+    { "caregiver": "cg-ruth", "child": "child-sam", "canPickup": false, "canDrive": false },
+    { "caregiver": "cg-wei", "child": "child-maya", "canPickup": true, "canDrive": false },
+    { "caregiver": "cg-wei", "child": "child-leo", "canPickup": true, "canDrive": false },
+    { "caregiver": "cg-wei", "child": "child-sam", "canPickup": true, "canDrive": false },
+    { "caregiver": "cg-elena", "child": "child-maya", "canPickup": true, "canDrive": true },
+    { "caregiver": "cg-elena", "child": "child-leo", "canPickup": false, "canDrive": false },
+    { "caregiver": "cg-elena", "child": "child-sam", "canPickup": false, "canDrive": false },
+    { "caregiver": "cg-casey", "child": "child-maya", "canPickup": true, "canDrive": true },
+    { "caregiver": "cg-casey", "child": "child-leo", "canPickup": true, "canDrive": true },
+    { "caregiver": "cg-casey", "child": "child-sam", "canPickup": true, "canDrive": true }
+  ],
+  "policies": [
+    {
+      "id": "pol-authorized-pickup",
+      "name": "Riverside Authorized Pickup Policy",
+      "venue": "venue-riverside",
+      "summary": "Only adults on the authorized list may pick up; photo ID required."
+    },
+    {
+      "id": "pol-school-late-pickup",
+      "name": "Riverside Late Pickup Procedure",
+      "venue": "venue-riverside",
+      "summary": "Grace until 15:25; then office late desk; $1/minute after 15:40; call authorized backup if primary is delayed."
+    },
+    {
+      "id": "pol-late-pickup",
+      "name": "Harmony Late Pickup Fees",
+      "venue": "venue-harmony",
+      "summary": "$1/minute after a 5-minute grace period; repeated late pickups risk lesson slot loss."
+    },
+    {
+      "id": "pol-rainout",
+      "name": "Oakfield Rainout Procedure",
+      "venue": "venue-oakfield",
+      "summary": "Lightning delay 30 minutes; full rainout moves practice to covered courts or cancels by 14:00 text."
+    },
+    {
+      "id": "pol-carpool",
+      "name": "Torres-Chen Soccer Carpool Agreement",
+      "venue": "venue-oakfield",
+      "summary": "Elena drives Tue practice; Dad (Jordan) rotates Sat clinic; cancel with 2-hour notice."
+    },
+    {
+      "id": "pol-gear-swim",
+      "name": "Wave Pool Gear Checklist",
+      "venue": "venue-wave",
+      "summary": "Goggles required for Leo's group; no cotton towels on deck."
+    }
+  ],
+  "disruptions": [
+    {
+      "id": "dis-201",
+      "title": "Elena stuck on Harbor Bridge traffic",
+      "kind": "traffic",
+      "date": "2026-10-07",
+      "severity": "medium",
+      "source": "cg-elena",
+      "affectedActivities": ["act-maya-soccer"],
+      "affectedChildren": ["child-maya"],
+      "resolvedBy": "cg-jordan",
+      "resolution": "Jordan left downtown early, picked Maya from school, and texted Coach Kim. Elena took Mateo only."
+    },
+    {
+      "id": "dis-202",
+      "title": "Oakfield lightning rainout on Saturday clinic",
+      "kind": "rainout",
+      "date": "2026-10-18",
+      "severity": "low",
+      "source": "venue-oakfield",
+      "affectedActivities": ["act-leo-soccer"],
+      "affectedChildren": ["child-leo"],
+      "resolvedBy": "cg-ruth",
+      "resolution": "Clinic canceled at 08:10; Nana Ruth kept Leo for backyard drills and rescheduled gear wash."
+    },
+    {
+      "id": "dis-203",
+      "title": "Priya clinic shift ran late vs swim pickup",
+      "kind": "schedule-conflict",
+      "date": "2026-11-05",
+      "severity": "medium",
+      "source": "cg-priya",
+      "affectedActivities": ["act-leo-swim"],
+      "affectedChildren": ["child-leo"],
+      "resolvedBy": "cg-casey",
+      "resolution": "Casey authorized pickup at Wave Pool; Priya reimbursed late sitter fee; gear bag left in Casey's trunk overnight."
+    },
+    {
+      "id": "dis-204",
+      "title": "Harmony lobby closed for flooring; piano moved",
+      "kind": "venue-closure",
+      "date": "2026-11-13",
+      "severity": "low",
+      "source": "venue-harmony",
+      "affectedActivities": ["act-maya-piano"],
+      "affectedChildren": ["child-maya"],
+      "resolvedBy": "cg-ruth",
+      "resolution": "Lesson relocated to Room B upstairs; Nana Ruth arrived 10 minutes early per late-fee policy."
+    },
+    {
+      "id": "dis-205",
+      "title": "Double-booked Thursday: piano vs school fall concert rehearsal",
+      "kind": "schedule-conflict",
+      "date": "2026-11-20",
+      "severity": "high",
+      "source": "child-maya",
+      "affectedActivities": ["act-maya-piano", "act-maya-school"],
+      "affectedChildren": ["child-maya"],
+      "resolvedBy": "cg-priya",
+      "resolution": "Piano moved to Friday 16:00 one-time; Casey drove; Harmony waived reschedule fee under family policy."
+    }
+  ]
+}

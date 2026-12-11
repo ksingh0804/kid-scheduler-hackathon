@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+node_modules/
+.env
+.nasiko/
+*.log
+.DS_Store
+# The graph is committed on purpose (data/family.rl). Ignore experiments:
+data/*.scratch.rl
+*.zip

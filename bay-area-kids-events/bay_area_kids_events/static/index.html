@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bay Area Kids Events</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Source+Sans+3:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="sky" aria-hidden="true"></div>
+    <header class="top">
+      <div class="brand-block">
+        <p class="eyebrow">A2A companion · Diagrid HITL</p>
+        <h1 class="brand">Bay Area Kids Events</h1>
+        <p class="lede">
+          Find ages 2–8 outings near Brentwood, check Maya, Leo &amp; Sam with Kid Scheduler, then pause for Mom or Dad.
+        </p>
+      </div>
+      <div class="status-stack">
+        <div class="badge" id="mode-badge">Local Mode</div>
+        <div class="link-pill" id="scheduler-pill">Kid Scheduler · checking…</div>
+      </div>
+    </header>
+
+    <main>
+      <section class="panel" id="discover">
+        <div class="section-head">
+          <h2>Discover Events</h2>
+          <p>Filter by region, age, and drive time from Brentwood.</p>
+        </div>
+        <form class="filters" id="filters">
+          <label>
+            Region
+            <select name="region" id="filter-region">
+              <option value="">Any</option>
+              <option value="East Bay">East Bay</option>
+              <option value="SF">SF</option>
+              <option value="North Bay">North Bay</option>
+              <option value="Peninsula">Peninsula</option>
+              <option value="South Bay">South Bay</option>
+            </select>
+          </label>
+          <label>
+            Age
+            <input type="number" name="age" id="filter-age" min="2" max="8" placeholder="e.g. 4" />
+          </label>
+          <label>
+            Max drive (min)
+            <input type="number" name="max_drive_minutes" id="filter-drive" min="5" max="120" placeholder="60" />
+          </label>
+          <label class="check">
+            <input type="checkbox" name="weekend_only" id="filter-weekend" />
+            Weekend only
+          </label>
+          <button type="submit" class="ghost">Apply filters</button>
+        </form>
+        <div class="event-grid" id="event-grid"></div>
+      </section>
+
+      <section class="panel" id="queue">
+        <div class="section-head">
+          <h2>A2A Handoff &amp; Parent Approval Queue</h2>
+          <p>Durable workflow IDs survive refresh while waiting for Priya or Jordan.</p>
+        </div>
+        <div id="approvals" class="approvals"></div>
+      </section>
+
+      <section class="panel" id="chat">
+        <div class="section-head">
+          <h2>Ask the agent (A2A)</h2>
+          <p>Try: “Find small-kid events in East Bay this weekend and propose the best one for approval”</p>
+        </div>
+        <form id="chat-form" class="chat-form">
+          <input
+            type="text"
+            id="chat-input"
+            placeholder="Ask about events or propose one for approval…"
+            autocomplete="off"
+          />
+          <button type="submit">Send</button>
+        </form>
+        <pre id="chat-out" class="chat-out" hidden></pre>
+      </section>
+    </main>
+
+    <footer>
+      <span>bay_area_kids_events v0.2.0 · CrewAI</span>
+      <span>JSON-RPC <code>message/send</code> · <code>/.well-known/agent.json</code></span>
+    </footer>
+    <script src="/static/app.js"></script>
+  </body>
+</html>
